@@ -1,4 +1,3 @@
-// import { AuthPage } from './AuthPage';
 import { HomeView } from './HomeView';
 import { AboutView } from './AboutView';
 import { PasswordListView } from './PasswordListView';
@@ -10,8 +9,8 @@ import { MasterPasswordManager } from '../utils/MasterPasswordManager';
 import { ModifyMasterPassword } from './ModifyMasterPasswordPage';
 import { AboutAuthorPage } from './AboutAuthorPage';
 import { ModifyPasswordPage } from './ModifyPasswordPage';
-import { PasswordRecord } from '../model/PasswordRecord';
 import { DocumentViewerPage } from './DocumentViewerPage';
+import { ThemeManager } from '../utils/ThemeManager';
 
 @Entry
 @Component
@@ -23,7 +22,13 @@ struct Index {
   @Provide('pageStack') pageStack: NavPathStack = new NavPathStack();
   @StorageLink("hasMasterPasscode") hasMasterPwd: boolean = false;
 
-  aboutToAppear(): void {
+  async aboutToAppear(): Promise<void> {
+    // 1. 读取保存的主题模式
+    const savedMode = await ThemeManager.getThemeMode(getContext(this));
+    // this.themeMode = savedMode;
+
+    // 2. 初始化时立即应用一次，防止 UI 状态不同步
+    ThemeManager.applyTheme(getContext(this), savedMode);
     // 异步检查首选项
     MasterPasswordManager.hasSetMasterPassword(getContext(this)).then(res => {
       this.hasMasterPwd = res;
@@ -58,10 +63,12 @@ struct Index {
         .fontSize(24)
         .margin({ bottom: 4 })
         .align(Alignment.Center)
-        .fontColor([this.currentIndex === index ? '#007DFF' : '#182431']) // 选中时变蓝色
+        .fontColor([this.currentIndex === index ? $r('app.color.huawei_classical_blue') :
+          $r('app.color.text_color_black')]) // 选中时变蓝色
       Text(title)
         .fontSize(10)
-        .fontColor(this.currentIndex === index ? '#007DFF' : '#182431')
+        .fontColor(this.currentIndex === index ? $r('app.color.huawei_classical_blue') :
+          $r('app.color.text_color_black'))
     }
     .width('100%')
     .height(50)
@@ -77,7 +84,7 @@ struct Index {
               // --- 子页面 1：主页 ---
               TabContent() {
                 HomeView() // 成员列表组件
-              }.tabBar(this.TabBuilder('主页', 0, $r('sys.symbol.house_circle')))
+              }.tabBar(this.TabBuilder('主页', 0, $r('sys.symbol.house')))
 
               // --- 子页面 2：关于 ---
               TabContent() {
@@ -91,8 +98,7 @@ struct Index {
             .barHeight(56)
             .width('100%')
             .height('100%')
-            .backgroundColor('#EDEFF1')
-            // .background('#FF0000')
+            .backgroundColor($r('app.color.tab_background_color'))
             .padding({ top: px2vp(this.statusBarHeight), bottom: px2vp(this.statusBarHeight / 2.2) })
           }
         }

@@ -1,8 +1,6 @@
-// pages/AuthPage.ets
 import { userAuth } from '@kit.UserAuthenticationKit';
 import { MasterPasswordManager } from '../utils/MasterPasswordManager';
 import { PasscodeView } from './NumericKeyboard';
-import { promptAction } from '@kit.ArkUI';
 import { VibratorUtil } from '../utils/VibratorUtil';
 
 @Component
@@ -11,17 +9,21 @@ export struct MasterPasscodeAuthPage {
   @State passcode: string = '';
   @State title: string = '输入独立密码';
   @State passcodeWrongNotice: string = '    ';
+  @State isBio: boolean = false;
   @StorageLink('isAuthOK') isAuthOK: boolean = false;
   @StorageProp('statusBarHeight') statusBarHeight: number = 0;
   @StorageProp('isAppForeground') @Watch('onAppForeground') foregroundSignal: number = 0;
+
+  async aboutToAppear(): Promise<void> {
+    this.isBio = await MasterPasswordManager.isBiometricEnabled(getContext(this));
+  }
 
   // 当 App 回到前台时触发
   async onAppForeground() {
     console.info("检测到 App 回到前台，尝试触发生物识别");
     // 如果开启了生物识别，自动弹出
-    const isBio = await MasterPasswordManager.isBiometricEnabled(getContext(this));
-    console.error("生物识别开启：" + isBio)
-    if (isBio) {
+    console.error("生物识别开启：" + this.isBio)
+    if (this.isBio) {
       this.execBioAuth();
     }
   }
@@ -50,7 +52,20 @@ export struct MasterPasscodeAuthPage {
         PasscodeView({
           passcode: $passcode,
           onComplete: (): Promise<void> => this.verifyMasterPassword()
-        })
+        }).layoutWeight(1)
+        if (this.isBio) {
+          Button() {
+            SymbolGlyph($r('sys.symbol.touchid'))
+              .fontSize(45)
+              .fontColor([$r('app.color.huawei_classical_blue')])
+          }
+          .backgroundColor(Color.Transparent)
+          .onClick(() => {
+            this.execBioAuth();
+          })
+          Text("点按以开启生物识别")
+            .fontSize(14).fontColor("#007DFF").height(20).margin({top: 5, bottom: this.statusBarHeight / 2.5 })
+        }
       }
       .width('100%').height('100%')
     }

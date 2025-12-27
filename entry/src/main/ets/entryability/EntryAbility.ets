@@ -1,4 +1,4 @@
-import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
+import { AbilityConstant, common, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
 import { DatabaseManager } from '../database/DatabaseManager';
@@ -7,6 +7,7 @@ import { SecurityUtil } from '../utils/SecurityUtil';
 import { emitter } from '@kit.BasicServicesKit';
 import { EVENT_ABILITY_ON_BACKGROUND, EVENT_PASSWORD_CHANGED } from '../model/Event';
 import { MasterPasswordManager } from '../utils/MasterPasswordManager';
+import { ThemeManager } from '../utils/ThemeManager';
 
 const DOMAIN = 0x0000;
 
@@ -36,10 +37,10 @@ export default class EntryAbility extends UIAbility {
       // 设置窗口全屏（内容延伸到状态栏和导航栏下方）
       windowClass.setWindowLayoutFullScreen(true);
       // 设置状态栏属性
-      windowClass.setWindowSystemBarProperties({
-        statusBarColor: '#00000000', // 设置状态栏背景为透明
-        statusBarContentColor: '#182431', // 设置状态栏文字/图标颜色（黑灰色，适合浅色背景）
-      });
+      // windowClass.setWindowSystemBarProperties({
+      //   statusBarColor: '#00000000', // 设置状态栏背景为透明
+      //   // statusBarContentColor: '#182431', // 设置状态栏文字/图标颜色（黑灰色，适合浅色背景）
+      // });
 
       // 获取遮挡区域（避让区），这步可选，但在处理顶部边距时很有用
       let type = window.AvoidAreaType.TYPE_SYSTEM;

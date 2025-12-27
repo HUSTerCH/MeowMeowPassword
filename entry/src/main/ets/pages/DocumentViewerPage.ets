@@ -1,6 +1,3 @@
-// pages/DocumentViewerPage.ets
-
-import { router } from '@kit.ArkUI';
 import { DocumentParams } from '../model/RouteParam';
 
 
@@ -31,7 +28,7 @@ export struct DocumentViewerPage {
           Column() {
             Text(this.docContent)
               .fontSize(16)
-              .fontColor('#182431')
+              .fontColor($r('app.color.text_color_black'))
               .lineHeight(26) // 设置舒适的行高
               .padding(20)
               .textAlign(TextAlign.Start)
@@ -45,10 +42,10 @@ export struct DocumentViewerPage {
       }
       .width('100%')
       .height('100%')
-      .backgroundColor(Color.White)
+      .backgroundColor($r('app.color.item_background_color'))
     }
     .title(this.docTitle) // 使用 NavDestination 自带的标题栏和返回按钮
-    .backgroundColor(Color.White)
+    .backgroundColor($r('app.color.item_background_color'))
     .padding({ top: px2vp(this.statusBarHeight), bottom: px2vp(this.statusBarHeight / 2.2) })
   }
 }

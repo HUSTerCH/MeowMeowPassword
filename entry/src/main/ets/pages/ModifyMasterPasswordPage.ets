@@ -1,4 +1,3 @@
-// pages/ModifyMasterPassword.ets
 import { MasterPasswordManager } from '../utils/MasterPasswordManager';
 import { PasscodeView } from './NumericKeyboard';
 import { promptAction } from '@kit.ArkUI';

@@ -1,10 +1,11 @@
 import { promptAction } from '@kit.ArkUI';
 import { MasterPasswordManager } from '../utils/MasterPasswordManager';
 import { VibratorUtil } from '../utils/VibratorUtil';
-import { common, ConfigurationConstant, Want } from '@kit.AbilityKit';
+import { common, Want } from '@kit.AbilityKit';
 import { emitter } from '@kit.BasicServicesKit';
 import { EVENT_BIO_AUTH_CLOSED, EVENT_PASSWORD_CHANGED } from '../model/Event';
 import { productViewManager } from '@kit.AppGalleryKit';
+import { ThemeManager } from '../utils/ThemeManager';
 
 @Component
 export struct AboutView {
@@ -23,6 +24,10 @@ export struct AboutView {
   ];
 
   async aboutToAppear(): Promise<void> {
+    // 1. 读取保存的主题模式
+    const savedMode = await ThemeManager.getThemeMode(getContext(this));
+    this.themeMode = savedMode;
+
     this.isBioAuthEnabled = await MasterPasswordManager.isBiometricEnabled(getContext(this));
     // console.error("isBioAuthEnabled:", this.isBioAuthEnabled);
     setTimeout(() => {
@@ -83,7 +88,7 @@ export struct AboutView {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('#F1F3F5')
+    .backgroundColor($r('app.color.background_color'))
   }
 
   // 顶部 Logo 与 版本信息
@@ -103,10 +108,10 @@ export struct AboutView {
 
       Text('本地硬件级加密密码本')
         .fontSize(14)
-        .fontColor('#ff535353')
+        .fontColor($r('app.color.text_color_grey'))
       Text('v1.0.0')
         .fontSize(14)
-        .fontColor('#ff7c7c7c')
+        .fontColor($r('app.color.text_color_grey_lighter'))
     }
     .width('100%')
     .padding({ top: 40, bottom: 30 })
@@ -117,7 +122,7 @@ export struct AboutView {
   GroupTitle(title: string) {
     Text(title)
       .fontSize(13)
-      .fontColor('#999')
+      .fontColor($r('app.color.text_color_grey_lighter'))
       .margin({ left: 8, bottom: 8, top: 12 })
   }
 
@@ -126,16 +131,16 @@ export struct AboutView {
   SettingItem(title: string, value: string, onClick: () => void) {
     ListItem() {
       Row() {
-        Text(title).fontSize(16).fontColor('#182431')
+        Text(title).fontSize(16).fontColor($r('app.color.text_color_black'))
         Blank()
-        Text(value).fontSize(14).fontColor('#999').margin({ right: 4 })
+        Text(value).fontSize(14).fontColor($r('app.color.text_color_grey_lighter')).margin({ right: 4 })
         SymbolGlyph($r('sys.symbol.chevron_right'))
           .fontSize(18)
           .fontColor(['#BBBBBB'])
       }
       .width('100%')
       .padding(16)
-      .backgroundColor(Color.White)
+      .backgroundColor($r('app.color.item_background_color'))
       .borderRadius(12)
     }
     .onClick(onClick)
@@ -146,7 +151,7 @@ export struct AboutView {
     onSelect: (index: number, value: string) => void) {
     ListItem() {
       Row() {
-        Text(title).fontSize(16).fontColor('#182431')
+        Text(title).fontSize(16).fontColor($r('app.color.text_color_black'))
 
         Blank()
 
@@ -154,7 +159,7 @@ export struct AboutView {
         Select(options)
           .value(this.themeMode)
           .font({ size: 14, weight: FontWeight.Regular })
-          .fontColor('#999') // 与之前的 Text(value) 颜色保持一致
+          .fontColor($r('app.color.text_color_grey_lighter')) // 与之前的 Text(value) 颜色保持一致
           .selectedOptionFont({ size: 14, weight: FontWeight.Medium })
           .optionFont({ size: 14, weight: FontWeight.Regular })
           // 务实处理：隐藏背景和边框，使其看起来像普通文字
@@ -174,7 +179,7 @@ export struct AboutView {
         top: 4,
         bottom: 4
       }) // 调整 padding 适配 Select 的高度
-      .backgroundColor(Color.White)
+      .backgroundColor($r('app.color.item_background_color'))
       .borderRadius(12)
     }
   }
@@ -184,10 +189,10 @@ export struct AboutView {
   SettingItemWithToggle(title: string, onChange: (v: boolean) => void) {
     ListItem() {
       Row() {
-        Text(title).fontSize(16).fontColor('#182431')
+        Text(title).fontSize(16).fontColor($r('app.color.text_color_black'))
         Blank()
         Toggle({ type: ToggleType.Switch, isOn: this.isBioAuthEnabled })
-          .selectedColor('#007DFF')
+          .selectedColor($r('app.color.huawei_classical_blue'))
           .onChange((v: boolean) => {
             // --- 核心修正：如果是初始化阶段的变化，闭嘴，不准弹窗 ---
             if (this.isInitialRender) {
@@ -203,7 +208,7 @@ export struct AboutView {
         left: 16,
         right: 16
       })
-      .backgroundColor(Color.White)
+      .backgroundColor($r('app.color.item_background_color'))
       .borderRadius(12)
     }
   }
@@ -225,15 +230,21 @@ export struct AboutView {
 
   // AboutView 内部增加处理函数
   private handleThemeChange(mode: string) {
-    let colorMode = ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET;
+    // let colorMode = ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET;
+    //
+    // if (mode === '浅色') {
+    //   colorMode = ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT;
+    // } else if (mode === '深色') {
+    //   colorMode = ConfigurationConstant.ColorMode.COLOR_MODE_DARK;
+    // }
+    //
+    // // 提示：实际应用中需要获取当前的 windowStage 并设置
+    // getContext(this).getApplicationContext().setColorMode(colorMode);
+    // 1. 应用主题
+    ThemeManager.applyTheme(getContext(this), mode);
+    // 2. 持久化存储
+    ThemeManager.saveThemeMode(getContext(this), mode);
 
-    if (mode === '浅色') {
-      colorMode = ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT;
-    } else if (mode === '深色') {
-      colorMode = ConfigurationConstant.ColorMode.COLOR_MODE_DARK;
-    }
-
-    // 提示：实际应用中需要获取当前的 windowStage 并设置
-    getContext(this).getApplicationContext().setColorMode(colorMode);
+    promptAction.showToast({ message: `外观已切换为：${mode}` });
   }
 }

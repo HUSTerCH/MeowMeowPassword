@@ -1,4 +1,3 @@
-// utils/VibratorUtil.ets
 import { vibrator } from '@kit.SensorServiceKit';
 
 export class VibratorUtil {

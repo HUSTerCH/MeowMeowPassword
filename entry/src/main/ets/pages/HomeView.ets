@@ -1,7 +1,5 @@
 import { Member, MemberRole } from "../model/Member"
-import { relationalStore } from "@kit.ArkData";
 import { DatabaseManager } from "../database/DatabaseManager";
-import { hilog } from "@kit.PerformanceAnalysisKit";
 import { emitter } from "@kit.BasicServicesKit";
 import { EVENT_PASSWORD_CHANGED } from "../model/Event";
 import { VibratorUtil } from "../utils/VibratorUtil";
@@ -133,7 +131,7 @@ export struct HomeView {
         Button() {
           SymbolGlyph(this.isEditMode ? $r('sys.symbol.checkmark') : $r('sys.symbol.square_and_pencil'))
             .fontSize(28)
-            .fontColor([this.isEditMode ? '#007DFF' : '#182431'])
+            .fontColor([this.isEditMode ? $r('app.color.huawei_classical_blue') : $r('app.color.text_color_black')])
             .fontWeight(FontWeight.Regular)
         }
         .backgroundColor(Color.Transparent)
@@ -185,7 +183,7 @@ export struct HomeView {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('#F1F3F5')
+    .backgroundColor($r('app.color.background_color'))
 
     // .onVisibleAreaChange([0.0, 1.0], (isVisible: boolean, currentRatio: number) => {
     //   // isVisible 为 true 且 currentRatio >= 1.0
@@ -273,7 +271,7 @@ struct MemberCard {
           // 图标层 (白色半透明或纯白)
           SymbolGlyph($r('sys.symbol.person_fill'))
             .fontSize(40)
-            .fontColor([Color.White])
+            .fontColor([$r('app.color.item_background_color')])
         }
         .width(60)
         .height(60)
@@ -286,17 +284,17 @@ struct MemberCard {
         Text(this.member?.remark)
           .fontSize(16)
           .fontWeight(FontWeight.Medium)
-          .fontColor('#182431')
+          .fontColor($r('app.color.text_color_black'))
 
 
         Text(`${this.member?.passwordCount} 条密码`)
           .fontSize(14)
-          .fontColor('#666')
+          .fontColor($r('app.color.text_color_grey'))
           .margin({ top: 8 })
 
         Text(this.member?.role)
           .fontSize(12)
-          .fontColor('#999')
+          .fontColor($r('app.color.text_color_grey_lighter'))
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .margin({ top: 8 })
@@ -304,7 +302,7 @@ struct MemberCard {
       .width('100%')
       .padding(12)
       .aspectRatio(1)
-      .backgroundColor(Color.White)
+      .backgroundColor($r('app.color.item_background_color'))
       .borderRadius(24) // 鸿蒙经典大圆角
 
       .shadow({
@@ -327,7 +325,7 @@ struct MemberCard {
           SymbolGlyph($r('sys.symbol.xmark_circle_fill'))
             .fontSize(26)
             .fontColor([Color.Red])
-            .backgroundColor(Color.White) // 给图标垫个白底，防止在深色背景下看不清
+            .backgroundColor($r('app.color.item_background_color')) // 给图标垫个白底，防止在深色背景下看不清
             .borderRadius(11)
         }
         .padding(0)
@@ -360,16 +358,16 @@ struct AddMemberCard {
     Column() {
       SymbolGlyph($r('sys.symbol.plus')) // 使用系统图标库
         .fontSize(32)
-        .fontColor(['#999999'])
+        .fontColor([$r('app.color.text_color_dark_grey')])
       Text('添加成员')
         .fontSize(16)
-        .fontColor('#999')
+        .fontColor($r('app.color.text_color_grey_lighter'))
         .margin({ top: 8 })
     }
     .width('100%')
     .aspectRatio(1) // 保持正方形
     .justifyContent(FlexAlign.Center)
-    .border({ width: 2, color: '#DDD', style: BorderStyle.Dashed }) // 虚线边框
+    .border({ width: 2, color: $r('app.color.border_color_dashed'), style: BorderStyle.Dashed }) // 虚线边框
     .borderRadius(24)
   }
 }
@@ -452,7 +450,7 @@ export struct AddMemberDialog {
         // 图标层 (白色半透明或纯白)
         SymbolGlyph($r('sys.symbol.person_fill'))
           .fontSize(50)
-          .fontColor([Color.White])
+          .fontColor([$r('app.color.item_background_color')])
       }
       .width(80)
       .height(80)
@@ -480,7 +478,7 @@ export struct AddMemberDialog {
                   // 大小设置为外圆的一半左右，视觉效果较好
                     .width(14)
                     .height(14)
-                    .fill(Color.White)
+                    .fill($r('app.color.item_background_color'))
                     // 可选：添加一个简单的透明度过渡，让出现更自然
                     .transition(TransitionEffect.OPACITY.animation({ duration: 150 }))
                 }
@@ -517,7 +515,7 @@ export struct AddMemberDialog {
 
       // 3. 备注输入
       Column() {
-        Text('备注名称').fontSize(14).fontColor('#666').margin({ bottom: 8, left: 4 })
+        Text('备注名称').fontSize(14).fontColor($r('app.color.text_color_grey')).margin({ bottom: 8, left: 4 })
         TextInput({ placeholder: '例：自己/阿华/喵喵，限制6个字符', text: this.nameRemark })
           .id('remarkInput')
           .onChange((value: string) => this.nameRemark = value)
@@ -531,7 +529,7 @@ export struct AddMemberDialog {
 
       // 4. 身份选择
       Column() {
-        Text('身份关系').fontSize(14).fontColor('#666').margin({ bottom: 8, left: 4 })
+        Text('身份关系').fontSize(14).fontColor($r('app.color.text_color_grey')).margin({ bottom: 8, left: 4 })
         Select([
           { value: '自己' }, { value: '爸爸' }, { value: '妈妈' },
           { value: '爷爷' }, { value: '奶奶' }, { value: '爱人' }, { value: '其他' }
@@ -570,7 +568,7 @@ export struct AddMemberDialog {
       .margin({ top: 10, bottom: 10 })
     }
     .padding(24)
-    .backgroundColor(Color.White)
+    .backgroundColor($r('app.color.item_background_color'))
     .borderRadius(32)
     .width('100%')
   }
@@ -634,7 +632,7 @@ export struct EditMemberDialog {
 
         SymbolGlyph($r('sys.symbol.person_fill'))
           .fontSize(50)
-          .fontColor([Color.White]);
+          .fontColor([$r('app.color.item_background_color')]);
       }
       .width(80)
       .height(80);
@@ -654,7 +652,7 @@ export struct EditMemberDialog {
                   Circle()
                     .width(14)
                     .height(14)
-                    .fill(Color.White)
+                    .fill($r('app.color.item_background_color'))
                     .transition(TransitionEffect.OPACITY.animation({ duration: 150 }));
                 }
               }
@@ -687,7 +685,7 @@ export struct EditMemberDialog {
       Column() {
         Text('备注名称')
           .fontSize(14)
-          .fontColor('#666')
+          .fontColor($r('app.color.text_color_grey'))
           .margin({ bottom: 8, left: 4 });
 
         TextInput({
@@ -708,7 +706,7 @@ export struct EditMemberDialog {
       Column() {
         Text('身份关系')
           .fontSize(14)
-          .fontColor('#666')
+          .fontColor($r('app.color.text_color_grey'))
           .margin({ bottom: 8, left: 4 });
 
         Select([
@@ -753,7 +751,7 @@ export struct EditMemberDialog {
       .margin({ top: 10, bottom: 10 });
     }
     .padding(24)
-    .backgroundColor(Color.White)
+    .backgroundColor($r('app.color.item_background_color'))
     .borderRadius(32)
     .width('100%');
   }

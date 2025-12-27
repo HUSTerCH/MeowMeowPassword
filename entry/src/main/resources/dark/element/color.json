@@ -3,6 +3,46 @@
     {
       "name": "start_window_background",
       "value": "#000000"
+    },
+    {
+      "name": "background_color",
+      "value": "#121417"
+    },
+    {
+      "name": "text_color_black",
+      "value": "#E5E7EB"
+    },
+    {
+      "name": "text_color_grey",
+      "value": "#9CA3AF"
+    },
+    {
+      "name": "text_color_grey_lighter",
+      "value": "#6B7280"
+    },
+    {
+      "name": "item_background_color",
+      "value": "#010101"
+    },
+    {
+      "name": "detail_item_background_color",
+      "value": "#1C1F24"
+    },
+    {
+      "name": "border_color_dashed",
+      "value": "#3A3A3A"
+    },
+    {
+      "name": "tab_background_color",
+      "value": "#1C1F24"
+    },
+    {
+      "name": "keyboard_button_bg_color",
+      "value": "#2A2E35"
+    },
+    {
+      "name": "huawei_classical_blue",
+      "value": "#007DFF"
     }
   ]
 }

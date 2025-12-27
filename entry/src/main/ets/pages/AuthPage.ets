@@ -23,7 +23,7 @@
 //           this.execAuth()
 //         })
 //     }
-//     .width('100%').height('100%').justifyContent(FlexAlign.Center).backgroundColor(Color.White) // 确保全屏白色挡住后面的内容
+//     .width('100%').height('100%').justifyContent(FlexAlign.Center).backgroundColor($r('app.color.item_background_color')) // 确保全屏白色挡住后面的内容
 //   }
 //
 //   // 执行核心判定逻辑

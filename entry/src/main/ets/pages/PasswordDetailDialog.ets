@@ -1,4 +1,3 @@
-// components/PasswordDetailDialog.ets
 import { PasswordRecord } from '../model/PasswordRecord';
 import { SecurityUtil } from '../utils/SecurityUtil';
 import { pasteboard } from '@kit.BasicServicesKit';
@@ -52,7 +51,7 @@ export struct PasswordDetailDialog {
       // 密码项带复制按钮
       Row() {
         Column() {
-          Text('密码').fontSize(12).fontColor('#999')
+          Text('密码').fontSize(12).fontColor($r('app.color.text_color_grey_lighter'))
           // Text(this.isPasswordVisible ? this.convertUnit8ArrayToString(this.decryptedPasswordData) : '••••••')
           //   .fontSize(16)
           //   .margin({ top: 4 })
@@ -62,7 +61,7 @@ export struct PasswordDetailDialog {
             Text(this.isPasswordVisible ? this.convertUnit8ArrayToString(this.decryptedPasswordData) : '••••••')
               .fontSize(16)
               .fontFamily(this.isPasswordVisible ? 'Monospace' : 'System')
-              .fontColor('#182431')
+              .fontColor($r('app.color.text_color_black'))
               .maxLines(1) // 保持单行显示
               // 务实设置：明文模式下不使用省略号，确保文字能被完整渲染以便滚动
               .textOverflow({ overflow: TextOverflow.None })
@@ -82,7 +81,7 @@ export struct PasswordDetailDialog {
         // 切换显隐按钮
         SymbolGlyph(this.isPasswordVisible ? $r('sys.symbol.eye') : $r('sys.symbol.eye_slash'))
           .fontSize(22)
-          .fontColor(['#666']) // 眼睛图标用灰色，避免抢戏
+          .fontColor([$r('app.color.text_color_grey')]) // 眼睛图标用灰色，避免抢戏
           .onClick(async () => {
             VibratorUtil.triggerSharp();
             // 如果是从隐藏变显示，且还没解密过，则执行解密
@@ -95,7 +94,7 @@ export struct PasswordDetailDialog {
 
         SymbolGlyph($r('sys.symbol.clipboard_sharing'))
           .fontSize(22)
-          .fontColor(['#007DFF'])
+          .fontColor([$r('app.color.huawei_classical_blue')])
           .fontWeight(FontWeight.Medium)
           .onClick(async () => {
             VibratorUtil.triggerSharp();
@@ -110,7 +109,7 @@ export struct PasswordDetailDialog {
       }
       .width('100%')
       .padding(10)
-      .backgroundColor('#F5F5F5')
+      .backgroundColor($r('app.color.detail_item_background_color'))
       .borderRadius(10)
 
       this.DetailItem('类型', this.record?.accountType || '默认', false)
@@ -123,7 +122,7 @@ export struct PasswordDetailDialog {
         Button('复制全部信息')
           .layoutWeight(1)
           .height(40)
-          .fontColor('#007DFF')
+          .fontColor($r('app.color.huawei_classical_blue'))
           .backgroundColor(Color.Transparent)
           .onClick(async () => {
             // 触觉反馈
@@ -162,7 +161,7 @@ export struct PasswordDetailDialog {
       .margin({ top: 10 })
     }
     .padding(20)
-    .backgroundColor(Color.White)
+    .backgroundColor($r('app.color.item_background_color'))
     .borderRadius(20)
     .width('90%')
   }
@@ -170,13 +169,13 @@ export struct PasswordDetailDialog {
   @Builder
   DetailItem(label: string, value: string, canScroll?: boolean) {
     Column() {
-      Text(label).fontSize(12).fontColor('#999')
+      Text(label).fontSize(12).fontColor($r('app.color.text_color_grey_lighter'))
       if (canScroll) {
         Scroll() {
           Text(value)
             .fontSize(16)
             .lineHeight(22) // 【关键】固定行高
-            .fontColor('#182431')
+            .fontColor($r('app.color.text_color_black'))
             .width('100%')
         }
         .constraintSize({
@@ -191,7 +190,7 @@ export struct PasswordDetailDialog {
     }
     .width('100%')
     .padding(10)
-    .backgroundColor('#F5F5F5')
+    .backgroundColor($r('app.color.detail_item_background_color'))
     .borderRadius(10)
     .alignItems(HorizontalAlign.Start)
   }

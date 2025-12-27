@@ -37,9 +37,9 @@ export struct AddPasswordPage {
       Row() {
         Text(label)
           .fontSize(16)
-          .fontColor('#182431')
+          .fontColor($r('app.color.text_color_black'))
         if (must) {
-          Text("*")
+          Text(" *")
             .fontSize(12)
             .fontColor('#ffef1212')
             .align(Alignment.TopStart)
@@ -64,7 +64,7 @@ export struct AddPasswordPage {
       top: 9,
       bottom: 9
     })
-    .backgroundColor(Color.White)
+    .backgroundColor($r('app.color.item_background_color'))
     .borderRadius(16)
   }
 
@@ -90,7 +90,7 @@ export struct AddPasswordPage {
 
           Text('完成')
             .fontSize(18)
-            .fontColor(this.title && this.passwordRaw ? '#007DFF' : '#999')
+            .fontColor(this.title && this.passwordRaw ? $r('app.color.huawei_classical_blue') : $r('app.color.text_color_grey_lighter'))
             .fontWeight(FontWeight.Bold)
             .onClick(() => this.handleSave())
             .textAlign(TextAlign.Center)
@@ -159,7 +159,7 @@ export struct AddPasswordPage {
               left: 14,
               right: 14
             })
-            .backgroundColor(Color.White)
+            .backgroundColor($r('app.color.item_background_color'))
             .borderRadius(16)
           }
         }
@@ -175,7 +175,7 @@ export struct AddPasswordPage {
       top: px2vp(this.statusBarHeight),
       bottom: px2vp(this.statusBarHeight / 2.2)
     })
-    .backgroundColor('#F1F3F5')
+    .backgroundColor($r('app.color.background_color'))
   }
 
   // 保存数据到 RDB

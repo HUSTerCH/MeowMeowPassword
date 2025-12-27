@@ -158,7 +158,7 @@ export struct PasswordListView {
           .fontWeight(FontWeight.Medium)
       }
       .type(ButtonType.Circle)
-      .backgroundColor('#007DFF') // 华为经典蓝
+      .backgroundColor($r('app.color.huawei_classical_blue')) // 华为经典蓝
       .width(44)
       .height(44)
       .margin({ left: 12 })
@@ -201,7 +201,7 @@ export struct PasswordListView {
             size: 16,
             weight: this.filterCategory === item.value ? FontWeight.Bold : FontWeight.Regular
           })
-          .contentFontColor(this.filterCategory === item.value ? '#007DFF' : '#182431')
+          .contentFontColor(this.filterCategory === item.value ? $r('app.color.huawei_classical_blue') : $r('app.color.text_color_black'))
           .onClick(() => {
             VibratorUtil.triggerSharp(); // 震动反馈
             this.filterCategory = item.value;
@@ -230,7 +230,7 @@ export struct PasswordListView {
               .layoutWeight(1)
               .maxFontSize(18)
               .defaultFocus(true)
-              .backgroundColor('#FFFFFF')
+              .backgroundColor($r('app.color.item_background_color'))
               .onChange((value: string) => {
                 this.searchText = value;
               })
@@ -251,6 +251,7 @@ export struct PasswordListView {
             SymbolGlyph(this.isSearching ? $r('sys.symbol.xmark') : $r('sys.symbol.magnifyingglass')) // 搜索
               .fontSize(24)
               .fontWeight(FontWeight.Medium)
+              .fontColor([$r('app.color.text_color_black')])
               .onClick(() => {
                 this.isSearching = !this.isSearching;
                 this.searchText = '';
@@ -259,19 +260,19 @@ export struct PasswordListView {
             // --- 标题栏中的筛选部分 ---
             SymbolGlyph(this.getCurrentIcon())
               .fontSize(24)
-              .fontColor(['#182431'])
+              .fontColor([$r('app.color.text_color_black')])
               .fontWeight(FontWeight.Medium)
               // 绑定菜单：点击图标即触发
               .bindMenu(this.CategoryMenuBuilder())
               .margin({ right: 5 })
               // .padding({ left: 8, right: 4 })
-              .backgroundColor('#EDEFEF') // 给整个组合加一个浅色微醺背景
+              // .backgroundColor('#EDEFEF') // 给整个组合加一个浅色微醺背景
               .borderRadius(20) // 胶囊形状
 
             SymbolGlyph($r('sys.symbol.plus')) // 添加
               .fontSize(24)
               .fontWeight(FontWeight.Medium)
-              .fontColor(['#007DFF'])
+              .fontColor([$r('app.color.huawei_classical_blue')])
               .onClick(() => {
                 // 跳转到添加密码页，带上 memberId
                 let param: RouteParam = { memberId: this.member?.id ?? '' };
@@ -319,7 +320,7 @@ export struct PasswordListView {
       top: px2vp(this.statusBarHeight),
       bottom: px2vp(this.statusBarHeight / 2)
     })
-    .backgroundColor('#F1F3F5')
+    .backgroundColor($r('app.color.background_color'))
 
     .onShown(() => {
       this.loadPasswords();
@@ -333,7 +334,7 @@ export struct PasswordListView {
         .fontSize(60)
         .fontColor(['#BBBBBB'])
       Text('暂无密码记录')
-        .fontColor('#999999')
+        .fontColor($r('app.color.text_color_dark_grey'))
     }
     .width('100%')
     .margin({ top: 100 })
@@ -361,7 +362,7 @@ struct PasswordItemCard {
         Text(this.record?.title)
           .fontSize(17)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#182431')
+          .fontColor($r('app.color.text_color_black'))
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .layoutWeight(1)
@@ -386,7 +387,7 @@ struct PasswordItemCard {
 
         Text(this.getSubContent())
           .fontSize(14)
-          .fontColor('#999')
+          .fontColor($r('app.color.text_color_grey_lighter'))
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
       }
@@ -395,7 +396,7 @@ struct PasswordItemCard {
     }
     .width('100%')
     .padding(16)
-    .backgroundColor(Color.White)
+    .backgroundColor($r('app.color.item_background_color'))
     .borderRadius(12)
     .shadow({
       radius: 2,
