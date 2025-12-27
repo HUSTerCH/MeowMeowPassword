@@ -1,0 +1,7 @@
+{
+  "layered-image":
+  {
+    "background" : "$media:background_white",
+    "foreground" : "$media:startIconMeowMeow_1024"
+  }
+}

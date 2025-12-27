@@ -1,0 +1,67 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default2",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/luochang/.ohos/config/default2_MeowMeowPassword_HFh2_HEqbEnSdKipt1GuNDg-nzMXFftGHvubNLXEIzE=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001A2E4F32E697B72D106087C281F9ED4E90D7E306D6F8654237C85E19FC415C25FC3FD571391814",
+          "profile": "/Users/luochang/.ohos/config/default2_MeowMeowPassword_HFh2_HEqbEnSdKipt1GuNDg-nzMXFftGHvubNLXEIzE=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/luochang/.ohos/config/default2_MeowMeowPassword_HFh2_HEqbEnSdKipt1GuNDg-nzMXFftGHvubNLXEIzE=.p12",
+          "storePassword": "0000001AB5A5DADDDF7367D3C46293F384EEBB4FB994616B4514E0B6E96A3F8C75D8598EFEC544F2CA7C"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default2",
+        "targetSdkVersion": "6.0.1(21)",
+        "compatibleSdkVersion": "6.0.1(21)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug"
+      },
+      {
+        "name": "release"
+      }
+    ],
+    "capabilities": [
+      {
+        "bundleName": "com.fengsheng.meowmeowpass",
+        "config": [
+          {
+            "name": "Safety Detect",
+            "capability": "com.huawei.service.device_security.safety_detect"
+          }
+        ]
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}
