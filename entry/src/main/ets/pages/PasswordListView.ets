@@ -7,7 +7,37 @@ import { PasswordDetailDialog } from './PasswordDetailDialog';
 import { emitter } from '@kit.BasicServicesKit';
 import { EVENT_ABILITY_ON_BACKGROUND, EVENT_PASSWORD_CHANGED } from '../model/Event';
 import { VibratorUtil } from '../utils/VibratorUtil';
-import { HashUtil } from '../utils/HashUtil';
+
+class PasswordDataSource implements IDataSource {
+  private records: PasswordRecord[] = [];
+  private listeners: DataChangeListener[] = [];
+
+  totalCount(): number {
+    return this.records.length;
+  }
+
+  getData(index: number): PasswordRecord {
+    return this.records[index];
+  }
+
+  registerDataChangeListener(listener: DataChangeListener): void {
+    if (!this.listeners.includes(listener)) {
+      this.listeners.push(listener);
+    }
+  }
+
+  unregisterDataChangeListener(listener: DataChangeListener): void {
+    const index: number = this.listeners.indexOf(listener);
+    if (index >= 0) {
+      this.listeners.splice(index, 1);
+    }
+  }
+
+  reload(records: PasswordRecord[]): void {
+    this.records = records;
+    this.listeners.forEach((listener: DataChangeListener) => listener.onDataReloaded());
+  }
+}
 
 @Component
 export struct PasswordListView {
@@ -15,13 +45,17 @@ export struct PasswordListView {
   @StorageProp('statusBarHeight') statusBarHeight: number = 0;
   // 核心数据
   member: Member | undefined = undefined;
-  @State passwords: PasswordRecord[] = [];
+  @State @Watch('refreshPasswordList') passwords: PasswordRecord[] = [];
   @State isSearching: boolean = false; // 控制是否处于搜索模式
-  @State searchText: string = '';
+  @State @Watch('refreshPasswordList') searchText: string = '';
   @State selectedRecord: PasswordRecord | undefined = undefined;
-  @State filterCategory: string | null = "全部"; // 当前选中的分类筛选
+  @State @Watch('refreshPasswordList') filterCategory: string | null = "全部"; // 当前选中的分类筛选
 
-  // @State refreshTrigger: number = 0;
+  private passwordSource: PasswordDataSource = new PasswordDataSource();
+
+  private refreshPasswordList(): void {
+    this.passwordSource.reload(this.getFilteredPasswords());
+  }
 
   // 页面加载时查询数据
   aboutToAppear() {
@@ -292,7 +326,7 @@ export struct PasswordListView {
         // --- 2. 密码列表 ---
         if (this.passwords.length > 0) {
           List({ space: 12 }) {
-            ForEach(this.getFilteredPasswords(), (item: PasswordRecord) => {
+            LazyForEach(this.passwordSource, (item: PasswordRecord) => {
               ListItem() {
                 PasswordItemCard({ record: item })
               }.swipeAction({ end: this.SwipeActions(item) })
@@ -300,8 +334,7 @@ export struct PasswordListView {
                 this.selectedRecord = item;
                 this.dialogController?.open();
               })
-            },
-              (item: PasswordRecord) => HashUtil.calculateSyncHash(`${item.id.toString()}|${item.memberId}|${item.title}|${item.webURL}|${item.account}|${item.accountType}|${item.userName}|${item.passwordEnc}|${item.notes}|${item.isFavorite}`))
+            }, (item: PasswordRecord): string => `${item.id}|${item.updateTime}`)
           }
           .width('100%')
           .layoutWeight(1)
